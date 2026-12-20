@@ -1782,66 +1782,59 @@ More personally, I am passionate about Video Game Music (VGM), both from a compo
 </div>
 </main>
 
-
 <script>
 
 function showPage(pageId, button) {
 
     // Hide all pages
-
     document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
     });
 
     // Show selected page
-
-    document.getElementById(pageId).classList.add('active');
+    const target = document.getElementById(pageId);
+    target.classList.add('active');
 
     // Update navigation
-
     document.querySelectorAll('.navbar button').forEach(btn => {
         btn.classList.remove('active');
     });
 
     button.classList.add('active');
 
-    // Return to top
-    /*
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    }); */
+    // Scroll to the bottom of the navbar
+    const navbar = document.querySelector('.navbar');
+    const navbarHeight = navbar.offsetHeight;
 
+    const top = target.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+        top: top - navbarHeight,
+        behavior: 'smooth'
+    });
 }
 
 </script>
 
 <script>
-document.querySelectorAll('.video-container').forEach(container => {
 
+document.querySelectorAll('.video-container').forEach(container => {
     container.addEventListener('click', function () {
 
         const videoId = this.dataset.video;
-
         const iframe = document.createElement('iframe');
 
         iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
-
         iframe.title = 'Colloque';
-
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-
         iframe.allowFullscreen = true;
-
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
         this.innerHTML = '';
-
         this.appendChild(iframe);
-
     });
-
 });
+
 </script>
 
 </body>
